@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Dashboard - Patas & Pelos</title>
+  
+  <script>
+    if (!sessionStorage.getItem('token')) {
+      window.location.href = '/login.html';
+    }
+  </script>
+
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/customer.css">
+</head>
+<body>
+  <header class="dashboard-header">
+    <h1>Patas & Pelos</h1>
+    <button id="logout-btn" class="btn-outline">Log Out</button>
+  </header>
+
+  <main class="dashboard-container">
+    <section class="dashboard-section pets-section">
+      <h2>My Pets</h2>
+      
+      <div id="pets-list" class="pets-grid">
+        <!-- Pets will be injected here dynamically -->
+      </div>
+
+      <div class="card form-card">
+        <h3>Add New Pet</h3>
+        <div id="pet-error" class="error-message"></div>
+        <form id="pet-form">
+          <label for="pet-name">Name</label>
+          <input type="text" id="pet-name" required>
+
+          <label for="pet-species">Species</label>
+          <select id="pet-species" required>
+            <option value="DOG">Dog</option>
+            <option value="CAT">Cat</option>
+          </select>
+
+          <label for="pet-breed">Breed</label>
+          <input type="text" id="pet-breed" required>
+
+          <label for="pet-age">Age</label>
+          <input type="number" id="pet-age" min="0" required>
+
+          <button type="submit">Save Pet</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="dashboard-section appointment-section">
+      <div class="card form-card">
+        <h2>Book a Service</h2>
+        <div id="appointment-error" class="error-message"></div>
+        <div id="appointment-success" class="success-message"></div>
+        
+        <form id="appointment-form">
+          <label for="appointment-pet">Select Pet</label>
+          <select id="appointment-pet" required>
+            <!-- Pets populated dynamically -->
+          </select>
+
+          <label for="appointment-service">Service</label>
+          <select id="appointment-service" required>
+            <option value="d1111111-e5f6-7a8b-9c0d-1e2f3a4b5c6d">Banho e Tosa Completo</option>
+            <option value="d2222222-e5f6-7a8b-9c0d-1e2f3a4b5c6d">Consulta Veterinária Geral</option>
+          </select>
+
+          <label for="appointment-professional">Professional</label>
+          <select id="appointment-professional" required>
+            <option value="f1111111-a1b2-3c4d-5e6f-7a8b9c0d1e2f">Doutora Ana Paula (Vet)</option>
+            <option value="f2222222-a1b2-3c4d-5e6f-7a8b9c0d1e2f">Jonas Tosador (Groomer)</option>
+          </select>
+
+          <label for="appointment-date">Date</label>
+          <input type="date" id="appointment-date" required>
+
+          <label for="appointment-time">Time</label>
+          <input type="time" id="appointment-time" required>
+
+          <button type="submit">Confirm Booking</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Patas & Pelos - Veterinary Clinic & Grooming</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+
+  <style>
+    .hero-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 80vh;
+      padding: 20px;
+      background-color: #ffffff;
+    }
+
+    .hero-section h1 {
+      font-size: 2.5rem;
+      color: var(--primary-color);
+      margin-bottom: 16px;
+    }
+
+    .hero-section p {
+      font-size: 1.1rem;
+      color: var(--text-color);
+      margin-bottom: 32px;
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 300px;
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary-color);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background-color: var(--text-color);
+      color: #ffffff;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .hero-buttons {
+        flex-direction: row;
+        max-width: 400px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="hero-section">
+    <h1>Welcome to Patas & Pelos</h1>
+    <p>The best care for your best friend. Book veterinary appointments and grooming services quickly and easily.</p>
+    
+    <div class="hero-buttons">
+      <button onclick="window.location.href='/login.html'">Log In</button>
+      <button class="btn-secondary" onclick="window.location.href='/register.html'">Sign Up</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Patas & Pelos Clinic. All rights reserved.</p>
+    <p>123 Pet Avenue, Manaus, AM, Brazil | Phone: (92) 9999-0000</p>
+  </footer>
+
+</body>
+</html>

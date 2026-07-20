@@ -1,2 +1,9 @@
 Toolkit.sh
 ai-context.txt
+node_modules/
+.env
+.vscode/
+patas_pelos_dev.session.sql
+init.sql
+.DS_Store
+Thumbs.db

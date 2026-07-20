@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reception Dashboard - Patas & Pelos</title>
+  
+  <script>
+    const sessionUser = JSON.parse(sessionStorage.getItem('user') || '{}');
+    if (!sessionStorage.getItem('token') || sessionUser.role !== 'ADMIN') {
+      window.location.href = '../login.html';
+    }
+  </script>
+
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/global.css">
+  <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+  <header class="admin-header">
+    <h1>Reception Panel</h1>
+    <button id="logout-btn" class="btn-outline">Log Out</button>
+  </header>
+
+  <main class="admin-container">
+    <section class="appointments-section">
+      <h2>Today's Appointments</h2>
+      
+      <div class="table-container">
+        <table id="appointments-table">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Pet ID</th>
+              <th>Professional ID</th>
+              <th>Total Price</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="appointments-tbody">
+            <!-- Appointments will be injected here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>
