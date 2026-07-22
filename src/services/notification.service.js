@@ -4,7 +4,7 @@ async function sendWhatsApp(clientPhone, message) {
   const url = `https://api.twilio.com/2010-04-01/Accounts/${sid}/Messages.json`;
 
   const params = new URLSearchParams();
-  params.append('To', `whatsapp:${clientPhone}`);
+  params.append('To', `whatsapp:+55${clientPhone}`);
   params.append('From', process.env.TWILIO_WHATSAPP_NUMBER);
   params.append('Body', message);
 

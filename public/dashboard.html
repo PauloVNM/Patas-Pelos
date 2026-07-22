@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Customer Dashboard - Patas & Pelos</title>
+  <title>Painel do Cliente - Patas & Pelos</title>
   
   <script>
     if (!sessionStorage.getItem('token')) {
@@ -18,72 +18,72 @@
 <body>
   <header class="dashboard-header">
     <h1>Patas & Pelos</h1>
-    <button id="logout-btn" class="btn-outline">Log Out</button>
+    <button id="logout-btn" class="btn-outline">Sair</button>
   </header>
 
   <main class="dashboard-container">
     <section class="dashboard-section pets-section">
-      <h2>My Pets</h2>
+      <h2>Meus Pets</h2>
       
       <div id="pets-list" class="pets-grid">
-        <!-- Pets will be injected here dynamically -->
+        <!-- Pets serão injetados aqui dinamicamente -->
       </div>
 
       <div class="card form-card">
-        <h3>Add New Pet</h3>
+        <h3>Adicionar Novo Pet</h3>
         <div id="pet-error" class="error-message"></div>
         <form id="pet-form">
-          <label for="pet-name">Name</label>
+          <label for="pet-name">Nome</label>
           <input type="text" id="pet-name" required>
 
-          <label for="pet-species">Species</label>
+          <label for="pet-species">Espécie</label>
           <select id="pet-species" required>
-            <option value="DOG">Dog</option>
-            <option value="CAT">Cat</option>
+            <option value="DOG">Cachorro</option>
+            <option value="CAT">Gato</option>
           </select>
 
-          <label for="pet-breed">Breed</label>
+          <label for="pet-breed">Raça</label>
           <input type="text" id="pet-breed" required>
 
-          <label for="pet-age">Age</label>
+          <label for="pet-age">Idade</label>
           <input type="number" id="pet-age" min="0" required>
 
-          <button type="submit">Save Pet</button>
+          <button type="submit">Salvar Pet</button>
         </form>
       </div>
     </section>
 
     <section class="dashboard-section appointment-section">
       <div class="card form-card">
-        <h2>Book a Service</h2>
+        <h2>Agendar Serviço</h2>
         <div id="appointment-error" class="error-message"></div>
         <div id="appointment-success" class="success-message"></div>
         
         <form id="appointment-form">
-          <label for="appointment-pet">Select Pet</label>
+          <label for="appointment-pet">Selecionar Pet</label>
           <select id="appointment-pet" required>
-            <!-- Pets populated dynamically -->
+            <!-- Pets preenchidos dinamicamente -->
           </select>
 
-          <label for="appointment-service">Service</label>
+          <label for="appointment-service">Serviço</label>
           <select id="appointment-service" required>
-            <option value="d1111111-e5f6-7a8b-9c0d-1e2f3a4b5c6d">Banho e Tosa Completo</option>
-            <option value="d2222222-e5f6-7a8b-9c0d-1e2f3a4b5c6d">Consulta Veterinária Geral</option>
+            <option value="4a8797b2-3937-4fcb-9130-c01c8540cb88">Banho e Tosa Completo</option>
+            <option value="de6f890c-e4db-4813-9fbe-4dd6d1cd9517">Consulta Veterinária Geral</option>
           </select>
 
-          <label for="appointment-professional">Professional</label>
+          <label for="appointment-professional">Profissional</label>
           <select id="appointment-professional" required>
-            <option value="f1111111-a1b2-3c4d-5e6f-7a8b9c0d1e2f">Doutora Ana Paula (Vet)</option>
-            <option value="f2222222-a1b2-3c4d-5e6f-7a8b9c0d1e2f">Jonas Tosador (Groomer)</option>
+            <option value="ce0c627d-34c7-44aa-badd-59b84b59b53e">Doutora Ana Paula (Vet)</option>
+            <option value="96e20c7d-3057-42e5-a734-70b35264ebe2">Jonas Tosador (Groomer)</option>
           </select>
 
-          <label for="appointment-date">Date</label>
+          <label for="appointment-date">Data</label>
           <input type="date" id="appointment-date" required>
 
-          <label for="appointment-time">Time</label>
+          <label for="appointment-time">Horário</label>
           <input type="time" id="appointment-time" required>
 
-          <button type="submit">Confirm Booking</button>
+          <button type="submit">Confirmar Agendamento</button>
         </form>
       </div>
     </section>

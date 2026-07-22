@@ -36,7 +36,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
         Storage.setToken(response.token);
         Storage.setUser(response.user);
-        window.location.href = '/dashboard.html';
+
+        if (response.user.role === 'ADMIN') {
+          window.location.href = '/admin/dashboard.html';
+        } else {
+          window.location.href = '/dashboard.html';
+        }
       } catch (error) {
         displayError(error.message);
       } finally {
