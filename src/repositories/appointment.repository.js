@@ -37,8 +37,27 @@ async function create({ clientId, petId, serviceId, professionalId, date, timeSl
   return rows[0];
 }
 
+// ATUALIZADO: Agora busca os nomes reais através de JOINs
 async function findToday() {
-  const query = 'SELECT * FROM appointments WHERE date = CURRENT_DATE ORDER BY time_slot ASC';
+  const query = `
+    SELECT 
+      a.id,
+      a.date,
+      a.time_slot,
+      a.total_price,
+      a.status,
+      u.name AS client_name,
+      p.name AS pet_name,
+      s.name AS service_name,
+      pr.name AS professional_name
+    FROM appointments a
+    JOIN users u ON a.client_id = u.id
+    JOIN pets p ON a.pet_id = p.id
+    JOIN services s ON a.service_id = s.id
+    JOIN professionals pr ON a.professional_id = pr.id
+    WHERE a.date = CURRENT_DATE 
+    ORDER BY a.time_slot ASC
+  `;
   const { rows } = await db.query(query);
   return rows;
 }

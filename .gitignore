@@ -1,5 +1,6 @@
 Toolkit.sh
-ai-context.txt
+ai-context-code.txt
+ai-context-docs.txt
 node_modules/
 .env
 .vscode/

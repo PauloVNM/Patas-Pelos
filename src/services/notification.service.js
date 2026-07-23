@@ -23,7 +23,7 @@ async function sendWhatsApp(clientPhone, message) {
   }
 }
 
-async function sendEmail(clientName, clientEmail, details) {
+async function sendEmail(clientName, clientEmail, dynamicSubject, dynamicMessage, appointmentDetails) {
   const payload = {
     service_id: process.env.EMAILJS_SERVICE_ID,
     template_id: process.env.EMAILJS_TEMPLATE_ID,
@@ -32,7 +32,11 @@ async function sendEmail(clientName, clientEmail, details) {
     template_params: {
       client_name: clientName,
       client_email: clientEmail,
-      appointment_details: details
+      email_subject: dynamicSubject,
+      dynamic_message: dynamicMessage,
+      appointment_date: appointmentDetails.date,
+      appointment_time: appointmentDetails.time_slot,
+      appointment_price: appointmentDetails.total_price 
     }
   };
 
@@ -51,13 +55,35 @@ async function sendEmail(clientName, clientEmail, details) {
 }
 
 function dispatchNotifications(client, appointmentDetails) {
-  const message = `Hello ${client.name}, your appointment is confirmed for ${appointmentDetails.date} at ${appointmentDetails.time_slot}.`;
+  let subject = '';
+  let messageBody = '';
 
-  // Disparo assíncrono (fire-and-forget) sem travar a thread principal
-  sendWhatsApp(client.phone, message)
+  switch (appointmentDetails.status) {
+    case 'PENDING':
+      subject = 'Solicitação de Agendamento Recebida';
+      messageBody = 'Recebemos a sua solicitação de agendamento. Ela está atualmente PENDENTE de avaliação pela nossa recepção. Ficamos muito felizes em cuidar do seu pet!';
+      break;
+      
+    case 'CONFIRMED':
+      subject = 'Agendamento Confirmado!';
+      messageBody = 'Ótima notícia! Seu agendamento foi CONFIRMADO pela nossa equipe. Estamos aguardando você e seu pet no horário marcado!';
+      break;
+      
+    case 'CANCELLED':
+      subject = 'Agendamento Cancelado';
+      messageBody = 'Informamos que o seu agendamento abaixo foi CANCELADO. Caso tenha sido um imprevisto, acesse o painel e solicite um novo horário.';
+      break;
+      
+    default:
+      return; 
+  }
+
+  const fullWhatsAppMessage = `Olá ${client.name}, ${messageBody} Data: ${appointmentDetails.date} às ${appointmentDetails.time_slot}.`;
+  
+  sendWhatsApp(client.phone, fullWhatsAppMessage)
     .catch(err => console.error('Failed to send WhatsApp:', err.message));
 
-  sendEmail(client.name, client.email, appointmentDetails)
+  sendEmail(client.name, client.email, subject, messageBody, appointmentDetails)
     .catch(err => console.error('Failed to send Email:', err.message));
 }
 

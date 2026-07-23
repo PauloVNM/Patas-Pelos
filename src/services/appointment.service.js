@@ -39,9 +39,23 @@ async function createAppointment(clientId, payload) {
 
 async function changeStatus(id, status) {
   const updatedAppointment = await appointmentRepository.updateStatus(id, status);
+  
   if (!updatedAppointment) {
     throw new Error('APPOINTMENT_NOT_FOUND');
   }
+
+  // Regra de Negócio: Notificamos o cliente se o status for PENDING, CONFIRMED ou CANCELLED.
+  // Evitamos disparar no MISSED_UNPAID para poupar a cota da API.
+  const notifyStatuses = ['PENDING', 'CONFIRMED', 'CANCELLED'];
+  
+  if (notifyStatuses.includes(status)) {
+    // Busca os dados do cliente dono do agendamento (o banco retorna client_id em snake_case)
+    const user = await userRepository.findById(updatedAppointment.client_id);
+    if (user) {
+      notificationService.dispatchNotifications(user, updatedAppointment);
+    }
+  }
+
   return updatedAppointment;
 }
 

@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderAppointments(appointments) {
     if (appointments.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">No appointments found for today.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center;">Não há agendamentos encontrados para hoje.</td></tr>';
       return;
     }
 
@@ -29,20 +29,27 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!isTerminal) {
         actionHtml = `
           <div class="action-btns">
-            ${app.status === 'PENDING' ? `<button class="btn-confirm" onclick="updateStatus('${app.id}', 'CONFIRMED')">Confirm</button>` : ''}
-            <button class="btn-complete" onclick="updateStatus('${app.id}', 'COMPLETED')">Complete</button>
-            <button class="btn-cancel" onclick="updateStatus('${app.id}', 'CANCELLED')">Cancel</button>
-            <button class="btn-missed" onclick="updateStatus('${app.id}', 'MISSED_UNPAID')">Missed</button>
+            ${app.status === 'PENDING' ? `<button class="btn-confirm" onclick="updateStatus('${app.id}', 'CONFIRMED')">Confirmar</button>` : ''}
+            <button class="btn-complete" onclick="updateStatus('${app.id}', 'COMPLETED')">Finalizar</button>
+            <button class="btn-cancel" onclick="updateStatus('${app.id}', 'CANCELLED')">Cancelar</button>
+            <button class="btn-missed" onclick="updateStatus('${app.id}', 'MISSED_UNPAID')">Falta</button>
           </div>
         `;
       }
 
+      // ATUALIZADO: Agora usa as propriedades com os nomes vindas do JOIN
       return `
         <tr>
           <td><strong>${app.time_slot}</strong></td>
-          <td><small>${app.pet_id.split('-')[0]}</small></td>
-          <td><small>${app.professional_id.split('-')[0]}</small></td>
-          <td>$${app.total_price}</td>
+          <td>
+            <strong>${app.pet_name}</strong><br>
+            <small style="color: #666;">Tutor: ${app.client_name}</small>
+          </td>
+          <td>
+            ${app.professional_name}<br>
+            <small style="color: #666;">${app.service_name}</small>
+          </td>
+          <td>R$ ${app.total_price}</td>
           <td><span class="badge ${badgeClass}">${app.status}</span></td>
           <td>${actionHtml}</td>
         </tr>
@@ -51,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   window.updateStatus = async function(id, newStatus) {
-    if (!confirm(`Are you sure you want to change the status to ${newStatus}?`)) {
+    if (!confirm(`Tem certeza que deseja mudar o status para ${newStatus}?`)) {
       return;
     }
 
@@ -62,7 +69,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       loadTodayAppointments();
     } catch (error) {
-      alert('Failed to update status: ' + error.message);
+      alert('Falha ao atualizar o status: ' + error.message);
     }
   };
 
